@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Index &mdash; Robotic Arm Development RoadMap 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=f2a433a1"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Robotic Arm Development RoadMap
+              <img src="_static/logo.jpg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Getting_started_with_ros2.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Getting_started_with_ros2.html#installing-ros2">Installing ROS2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting_started_with_ros2.html#setting-up-the-workspace">Setting up the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting_started_with_ros2.html#creating-a-ros2-package">Creating a ROS2 Package</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="URDF.html">Visualizing the URDF Model in Rviz2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="URDF.html#introduction-to-urdf">Introduction to URDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="URDF.html#setting-up-rviz2">Setting up RViz2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="URDF.html#id1">Visualizing the URDF Model in RViz2</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Gazebo.html">Spawning Model in Gazebo</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Gazebo.html#setting-up-gazebo">Setting up Gazebo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Gazebo.html#launching-the-urdf-model-in-gazebo">Launching the URDF Model in Gazebo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Gazebo.html#interacting-with-the-model-in-gazebo">Interacting with the Model in Gazebo</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Moveit2.html">Integrating MoveIt2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#introduction-to-moveit">Introduction to MoveIt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#setting-up-robotic-arm-using-moveit-setup-assistant">Setting up Robotic Arm using MoveIt Setup Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#understanding-configuration-files">Understanding Configuration Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#understanding-demo-launch-py">Understanding demo.launch.py</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#planning-and-executing-trajectory-motions-in-rviz2">Planning and Executing Trajectory Motions in RViz2</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="launch.html">Launch File and Workflow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="launch.html#overview-of-launch-files">Overview of Launch Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="launch.html#writing-launch-file-for-simulation">Writing Launch File for Simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#configuring-moveit2">Configuring Moveit2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#starting-move-group-node">Starting Move Group Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#configuring-rviz2-with-moveit">Configuring RViz2 with MoveIt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#setting-up-static-tf">Setting Up Static TF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#publishing-robot-state">Publishing Robot State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#using-ros2-control-with-fakesystem">Using ros2_control with FakeSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#loading-controllers">Loading Controllers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#launching-gazebo">Launching Gazebo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Hardware_interface.html">Hardware Interface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Hardware_interface.html#introduction-to-hardware-interface">Introduction to Hardware Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Hardware_interface.html#configuring-the-hardware-interface">Configuring the Hardware Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Hardware_interface.html#writing-a-hardware-component">Writing a Hardware Component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Hardware_interface.html#setting-up-arduino-communication-file-hpp">Setting up Arduino Communication File (.hpp)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Hardware_interface.html#connecting-to-the-physical-robot">Connecting to the Physical Robot</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Advanced_topics.html">Advanced Topics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Advanced_topics.html#adding-sensors-to-the-urdf-model">Adding Sensors to the URDF Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced_topics.html#advanced-motion-planning-with-moveit">Advanced Motion Planning with MoveIt</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Advanced_topics.html#cartesian-trajectory-planning">Cartesian Trajectory Planning</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced_topics.html#optimizing-the-hardware-interface">Optimizing the Hardware Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Troubleshooting_FAQs.html">Troubleshooting and FAQs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Troubleshooting_FAQs.html#common-issues-and-solutions">Common Issues and Solutions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Troubleshooting_FAQs.html#frequently-asked-questions">Frequently Asked Questions</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Robotic Arm Development RoadMap</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Index</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ 
+</div>
+
+
+           </div>
+          </div>
+          <footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Yazid Musthafa.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

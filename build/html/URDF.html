@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visualizing the URDF Model in Rviz2 &mdash; Robotic Arm Development RoadMap 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=f2a433a1"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Spawning Model in Gazebo" href="Gazebo.html" />
+    <link rel="prev" title="Getting Started" href="Getting_started_with_ros2.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Robotic Arm Development RoadMap
+              <img src="_static/logo.jpg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Getting_started_with_ros2.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Getting_started_with_ros2.html#installing-ros2">Installing ROS2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting_started_with_ros2.html#setting-up-the-workspace">Setting up the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting_started_with_ros2.html#creating-a-ros2-package">Creating a ROS2 Package</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Visualizing the URDF Model in Rviz2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction-to-urdf">Introduction to URDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#setting-up-rviz2">Setting up RViz2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id1">Visualizing the URDF Model in RViz2</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Gazebo.html">Spawning Model in Gazebo</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Gazebo.html#setting-up-gazebo">Setting up Gazebo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Gazebo.html#launching-the-urdf-model-in-gazebo">Launching the URDF Model in Gazebo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Gazebo.html#interacting-with-the-model-in-gazebo">Interacting with the Model in Gazebo</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Moveit2.html">Integrating MoveIt2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#introduction-to-moveit">Introduction to MoveIt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#setting-up-robotic-arm-using-moveit-setup-assistant">Setting up Robotic Arm using MoveIt Setup Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#understanding-configuration-files">Understanding Configuration Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#understanding-demo-launch-py">Understanding demo.launch.py</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#planning-and-executing-trajectory-motions-in-rviz2">Planning and Executing Trajectory Motions in RViz2</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="launch.html">Launch File and Workflow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="launch.html#overview-of-launch-files">Overview of Launch Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="launch.html#writing-launch-file-for-simulation">Writing Launch File for Simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#starting-move-group-node">Starting Move Group Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#configuring-rviz2-with-moveit">Configuring RViz2 with MoveIt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#setting-up-static-tf">Setting Up Static TF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#publishing-robot-state">Publishing Robot State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#using-ros2-control-with-fakesystem">Using ros2_control with FakeSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#loading-controllers">Loading Controllers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#launching-gazebo">Launching Gazebo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Hardware_interface.html">Hardware Interface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Hardware_interface.html#introduction-to-hardware-interface">Introduction to Hardware Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Hardware_interface.html#configuring-the-hardware-interface">Configuring the Hardware Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Hardware_interface.html#writing-a-hardware-component">Writing a Hardware Component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Hardware_interface.html#setting-up-arduino-communication-file-hpp">Setting up Arduino Communication File (.hpp)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Hardware_interface.html#connecting-to-the-physical-robot">Connecting to the Physical Robot</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Advanced_topics.html">Advanced Topics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Advanced_topics.html#adding-sensors-to-the-urdf-model">Adding Sensors to the URDF Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced_topics.html#advanced-motion-planning-with-moveit">Advanced Motion Planning with MoveIt</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Advanced_topics.html#cartesian-trajectory-planning">Cartesian Trajectory Planning</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced_topics.html#optimizing-the-hardware-interface">Optimizing the Hardware Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Troubleshooting_FAQs.html">Troubleshooting and FAQs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Troubleshooting_FAQs.html#common-issues-and-solutions">Common Issues and Solutions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Troubleshooting_FAQs.html#frequently-asked-questions">Frequently Asked Questions</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Robotic Arm Development RoadMap</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Visualizing the URDF Model in Rviz2</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/URDF.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="visualizing-the-urdf-model-in-rviz2">
+<h1>Visualizing the URDF Model in Rviz2<a class="headerlink" href="#visualizing-the-urdf-model-in-rviz2" title="Link to this heading"></a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#introduction-to-urdf" id="id2">Introduction to URDF</a></p></li>
+<li><p><a class="reference internal" href="#setting-up-rviz2" id="id3">Setting up RViz2</a></p></li>
+<li><p><a class="reference internal" href="#id1" id="id4">Visualizing the URDF Model in RViz2</a></p></li>
+</ul>
+</nav>
+<section id="introduction-to-urdf">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Introduction to URDF</a><a class="headerlink" href="#introduction-to-urdf" title="Link to this heading"></a></h2>
+<p>URDF (Unified Robot Description Format) is an XML format used in ROS to describe the physical configuration of a robot. It includes the robot’s joints, links, and other physical properties such as mass and inertia.</p>
+<ul class="simple">
+<li><p>A URDF file describes the robot’s structure and is essential for simulation and visualization.</p></li>
+<li><p>URDF files can be written manually or generated using tools like Xacro, which allows for macros and parameterized models.</p></li>
+<li><p><a class="reference external" href="https://docs.ros.org/en/humble/Tutorials/Intermediate/URDF/URDF-Main.html#urdf">Refer for more info on URDF.</a></p></li>
+<li><p>Here, we will provide an example URDF file, along with it’s Mesh files, of a 4DOF Robotic Arm.</p></li>
+</ul>
+</section>
+<section id="setting-up-rviz2">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Setting up RViz2</a><a class="headerlink" href="#setting-up-rviz2" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Install RViz2 if not already installed:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-humble-rviz2
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Launch RViz2 from the terminal:</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rviz2
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>You can stop the node for now, by <code class="docutils literal notranslate"><span class="pre">ctrl+c</span></code>, because we will run Rviz2 later with added configuration.</p></li>
+</ol>
+</section>
+<section id="id1">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Visualizing the URDF Model in RViz2</a><a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Open a terminal and navigate to the Package Directory that we have created in the last section.</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/robo_ws/src/robotic_arm
+</pre></div>
+</div>
+<ol class="arabic simple" start="2">
+<li><p>Clone the <a class="reference external" href="https://github.com/yazidmusthafa/Robotic_Arm_development_Documentation_Files.git">GitHub repo</a> into the Directory and <code class="docutils literal notranslate"><span class="pre">Build</span></code> the Workspace.</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>init
+git<span class="w"> </span>remote<span class="w"> </span>add<span class="w"> </span>origin<span class="w"> </span>https://github.com/yazidmusthafa/Robotic_Arm_development_Documentation_Files.git
+git<span class="w"> </span>fetch<span class="w"> </span>origin
+git<span class="w"> </span>checkout<span class="w"> </span>-f<span class="w"> </span>origin/main
+<span class="nb">cd</span><span class="w"> </span>../..
+colcon<span class="w"> </span>build
+.<span class="w"> </span>install/setup.bash
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>By doing this, the GitHub repo will be cloned into this repo by overwriting any files havig same name. (Example: CMakeLists.txt, package.xml, etc..)</p></li>
+<li><p>I recommend to delete the install, build and log folders from the workspace so that the colcon build will be clean.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Before going into next Step, just go through the workflow of the Visualization and simulation process.</p>
+</div>
+<figure class="align-center">
+<a class="reference internal image-reference" href="_images/Rviz_Workflow.png"><img alt="rviz_visualization_workflow" src="_images/Rviz_Workflow.png" style="width: 768.0px; height: 432.0px;" /></a>
+</figure>
+<ul class="simple">
+<li><p>The Diagram have included which gives out the joint_states using a plugin. But now, we are using a different approach.</p></li>
+</ul>
+<p>3. Create a node that will publish the Description of Robot(URDF) into /robot_description topic. This is achieved by Providing robot_state_publisher node with the Path to the URDF.
+* This is performed so that every node can access the ‘’Robot Description’’ by subscribing to the topic.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>robot_state_publisher<span class="w"> </span>robot_state_publisher<span class="w"> </span>~/robo_ws/src/robotic_arm/urdf/robotic_arm.urdf
+</pre></div>
+</div>
+<ol class="arabic simple" start="4">
+<li><p>Now, we have to publish the joint states which will contain the details about the postion, velocity and effort of each joint.</p></li>
+</ol>
+<ul class="simple">
+<li><p>For that open a new terminal and run the following:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>joint_state_publisher_gui<span class="w"> </span>joint_state_publisher_gui
+</pre></div>
+</div>
+<p>This node will create a Graphical User Interface(GUI) where the user can move each joints upto their limits.</p>
+<ol class="arabic simple" start="5">
+<li><p>Now, open a new terminal and source the workspace that contain the robotic_arm package. After that Launch Rviz2.</p></li>
+</ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>~/robo_ws/install/setup.bash
+rviz2
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The reason for sourcing the workspace before running Rviz is for making the Rviz2 capable of detecting the STL files in the directory.</p></li>
+<li><p>In RViz2, add a <code class="docutils literal notranslate"><span class="pre">Robot</span> <span class="pre">Model</span></code> display and set the <code class="docutils literal notranslate"><span class="pre">Description</span> <span class="pre">Topic</span></code> parameter to <code class="docutils literal notranslate"><span class="pre">/robot_description</span></code> (topic).</p></li>
+<li><p>Right now the robot displayed, in the Rviz, might seem broken. To fix this, change the <code class="docutils literal notranslate"><span class="pre">Fixed</span> <span class="pre">Frame</span></code> in the Global Options into <code class="docutils literal notranslate"><span class="pre">base_link</span></code>.</p></li>
+</ul>
+<ol class="arabic simple" start="6">
+<li><p>You can now play with GUI and see the Robotic Arm moving.</p></li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It takes a lot of time and effort to run each node in different terminals. We can eliminate this drag, by Creating a launch file. In coming sections, we’ll be creating launch files for running all our node together.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Getting_started_with_ros2.html" class="btn btn-neutral float-left" title="Getting Started" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Gazebo.html" class="btn btn-neutral float-right" title="Spawning Model in Gazebo" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Yazid Musthafa.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

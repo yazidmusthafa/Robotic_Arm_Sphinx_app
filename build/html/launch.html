@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Launch File and Workflow &mdash; Robotic Arm Development RoadMap 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=f2a433a1"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Hardware Interface" href="Hardware_interface.html" />
+    <link rel="prev" title="Integrating MoveIt2" href="Moveit2.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Robotic Arm Development RoadMap
+              <img src="_static/logo.jpg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Getting_started_with_ros2.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Getting_started_with_ros2.html#installing-ros2">Installing ROS2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting_started_with_ros2.html#setting-up-the-workspace">Setting up the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting_started_with_ros2.html#creating-a-ros2-package">Creating a ROS2 Package</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="URDF.html">Visualizing the URDF Model in Rviz2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="URDF.html#introduction-to-urdf">Introduction to URDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="URDF.html#setting-up-rviz2">Setting up RViz2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="URDF.html#id1">Visualizing the URDF Model in RViz2</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Gazebo.html">Spawning Model in Gazebo</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Gazebo.html#setting-up-gazebo">Setting up Gazebo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Gazebo.html#launching-the-urdf-model-in-gazebo">Launching the URDF Model in Gazebo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Gazebo.html#interacting-with-the-model-in-gazebo">Interacting with the Model in Gazebo</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Moveit2.html">Integrating MoveIt2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#introduction-to-moveit">Introduction to MoveIt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#setting-up-robotic-arm-using-moveit-setup-assistant">Setting up Robotic Arm using MoveIt Setup Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#understanding-configuration-files">Understanding Configuration Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#understanding-demo-launch-py">Understanding demo.launch.py</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#planning-and-executing-trajectory-motions-in-rviz2">Planning and Executing Trajectory Motions in RViz2</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Launch File and Workflow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#overview-of-launch-files">Overview of Launch Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#writing-launch-file-for-simulation">Writing Launch File for Simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#configuring-moveit2">Configuring Moveit2</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#starting-move-group-node">Starting Move Group Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuring-rviz2-with-moveit">Configuring RViz2 with MoveIt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting-up-static-tf">Setting Up Static TF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#publishing-robot-state">Publishing Robot State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#using-ros2-control-with-fakesystem">Using ros2_control with FakeSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#loading-controllers">Loading Controllers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#launching-gazebo">Launching Gazebo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Hardware_interface.html">Hardware Interface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Hardware_interface.html#introduction-to-hardware-interface">Introduction to Hardware Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Hardware_interface.html#configuring-the-hardware-interface">Configuring the Hardware Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Hardware_interface.html#writing-a-hardware-component">Writing a Hardware Component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="Hardware_interface.html#setting-up-arduino-communication-file-hpp">Setting up Arduino Communication File (.hpp)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Hardware_interface.html#connecting-to-the-physical-robot">Connecting to the Physical Robot</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Advanced_topics.html">Advanced Topics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Advanced_topics.html#adding-sensors-to-the-urdf-model">Adding Sensors to the URDF Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced_topics.html#advanced-motion-planning-with-moveit">Advanced Motion Planning with MoveIt</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Advanced_topics.html#cartesian-trajectory-planning">Cartesian Trajectory Planning</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced_topics.html#optimizing-the-hardware-interface">Optimizing the Hardware Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Troubleshooting_FAQs.html">Troubleshooting and FAQs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Troubleshooting_FAQs.html#common-issues-and-solutions">Common Issues and Solutions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Troubleshooting_FAQs.html#frequently-asked-questions">Frequently Asked Questions</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Robotic Arm Development RoadMap</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Launch File and Workflow</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/launch.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="launch-file-and-workflow">
+<h1>Launch File and Workflow<a class="headerlink" href="#launch-file-and-workflow" title="Link to this heading"></a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#overview-of-launch-files" id="id1">Overview of Launch Files</a></p></li>
+<li><p><a class="reference internal" href="#writing-launch-file-for-simulation" id="id2">Writing Launch File for Simulation</a></p>
+<ul>
+<li><p><a class="reference internal" href="#configuring-moveit2" id="id3">Configuring Moveit2</a></p></li>
+<li><p><a class="reference internal" href="#starting-move-group-node" id="id4">Starting Move Group Node</a></p></li>
+<li><p><a class="reference internal" href="#configuring-rviz2-with-moveit" id="id5">Configuring RViz2 with MoveIt</a></p></li>
+<li><p><a class="reference internal" href="#setting-up-static-tf" id="id6">Setting Up Static TF</a></p></li>
+<li><p><a class="reference internal" href="#publishing-robot-state" id="id7">Publishing Robot State</a></p></li>
+<li><p><a class="reference internal" href="#using-ros2-control-with-fakesystem" id="id8">Using ros2_control with FakeSystem</a></p></li>
+<li><p><a class="reference internal" href="#loading-controllers" id="id9">Loading Controllers</a></p></li>
+<li><p><a class="reference internal" href="#launching-gazebo" id="id10">Launching Gazebo</a></p></li>
+</ul>
+</li>
+</ul>
+</nav>
+<section id="overview-of-launch-files">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Overview of Launch Files</a><a class="headerlink" href="#overview-of-launch-files" title="Link to this heading"></a></h2>
+<p>Launch files in ROS2 are used to start multiple nodes and configure their parameters. They are essential for setting up simulations and running complex systems.</p>
+<ul class="simple">
+<li><p>Launch files are written in Python and use the <cite>launch</cite> library.</p></li>
+<li><p>They can include other launch files, set parameters, and define node configurations.</p></li>
+</ul>
+</section>
+<section id="writing-launch-file-for-simulation">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Writing Launch File for Simulation</a><a class="headerlink" href="#writing-launch-file-for-simulation" title="Link to this heading"></a></h2>
+<p>Create a comprehensive launch file that includes all necessary nodes and configurations for simulating the robotic arm.</p>
+<ul class="simple">
+<li><p>Complete laucnh file is available in the <a class="reference external" href="https://github.com/yazidmusthafa/Robotic_Arm_development_Documentation_Files.git">GitHub repo.</a></p></li>
+</ul>
+<section id="configuring-moveit2">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink">Configuring Moveit2</a><a class="headerlink" href="#configuring-moveit2" title="Link to this heading"></a></h3>
+<p>This configuration is made from the demo.launch.py produced my moveit_setup_assistant.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">moveit_configs_utils</span> <span class="kn">import</span> <span class="n">MoveItConfigsBuilder</span>
+
+<span class="n">moveit_config</span> <span class="o">=</span> <span class="p">(</span>
+   <span class="n">MoveItConfigsBuilder</span><span class="p">(</span><span class="s2">&quot;robotic_arm&quot;</span><span class="p">,</span> <span class="n">package_name</span><span class="o">=</span><span class="s2">&quot;robotic_arm&quot;</span><span class="p">)</span>
+   <span class="o">.</span><span class="n">robot_description</span><span class="p">(</span><span class="n">file_path</span><span class="o">=</span><span class="s2">&quot;config/robotic_arm.urdf.xacro&quot;</span><span class="p">)</span>
+   <span class="o">.</span><span class="n">trajectory_execution</span><span class="p">(</span><span class="n">file_path</span><span class="o">=</span><span class="s2">&quot;config/moveit_controllers.yaml&quot;</span><span class="p">)</span>
+   <span class="o">.</span><span class="n">robot_description_kinematics</span><span class="p">(</span><span class="n">file_path</span><span class="o">=</span><span class="s2">&quot;config/kinematics.yaml&quot;</span><span class="p">)</span>
+   <span class="o">.</span><span class="n">to_moveit_configs</span><span class="p">()</span>
+<span class="p">)</span>
+
+<span class="c1"># Load  ExecuteTaskSolutionCapability so we can execute found solutions in simulation</span>
+<span class="n">move_group_capabilities</span> <span class="o">=</span> <span class="p">{</span>
+   <span class="s2">&quot;capabilities&quot;</span><span class="p">:</span> <span class="s2">&quot;move_group/ExecuteTaskSolutionCapability&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="starting-move-group-node">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">Starting Move Group Node</a><a class="headerlink" href="#starting-move-group-node" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Include the Move Group node in the launch file:</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">launch_ros.actions</span> <span class="kn">import</span> <span class="n">Node</span>
+
+<span class="n">move_group_node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
+   <span class="n">package</span><span class="o">=</span><span class="s1">&#39;moveit_ros_move_group&#39;</span><span class="p">,</span>
+   <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;move_group&#39;</span><span class="p">,</span>
+   <span class="n">output</span><span class="o">=</span><span class="s1">&#39;screen&#39;</span><span class="p">,</span>
+   <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
+         <span class="p">{</span><span class="s1">&#39;robot_description&#39;</span><span class="p">:</span> <span class="s1">&#39;&lt;URDF content&gt;&#39;</span><span class="p">},</span>
+         <span class="p">{</span><span class="s1">&#39;robot_description_semantic&#39;</span><span class="p">:</span> <span class="s1">&#39;&lt;SRDF content&gt;&#39;</span><span class="p">},</span>
+         <span class="p">{</span><span class="s1">&#39;kinematics.yaml&#39;</span><span class="p">:</span> <span class="s1">&#39;&lt;kinematics config&gt;&#39;</span><span class="p">},</span>
+         <span class="p">{</span><span class="s1">&#39;moveit_controllers.yaml&#39;</span><span class="p">:</span> <span class="s1">&#39;&lt;controllers config&gt;&#39;</span><span class="p">}</span>
+   <span class="p">]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="configuring-rviz2-with-moveit">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">Configuring RViz2 with MoveIt</a><a class="headerlink" href="#configuring-rviz2-with-moveit" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Set up RViz2 to work with MoveIt:</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">rviz_config_file</span> <span class="o">=</span> <span class="s1">&#39;&lt;path to moveit.rviz&gt;&#39;</span>
+<span class="n">rviz_node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
+   <span class="n">package</span><span class="o">=</span><span class="s1">&#39;rviz2&#39;</span><span class="p">,</span>
+   <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;rviz2&#39;</span><span class="p">,</span>
+   <span class="n">arguments</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;-d&#39;</span><span class="p">,</span> <span class="n">rviz_config_file</span><span class="p">],</span>
+   <span class="n">parameters</span><span class="o">=</span><span class="p">[</span>
+         <span class="p">{</span><span class="s1">&#39;robot_description&#39;</span><span class="p">:</span> <span class="s1">&#39;&lt;URDF content&gt;&#39;</span><span class="p">},</span>
+         <span class="p">{</span><span class="s1">&#39;robot_description_semantic&#39;</span><span class="p">:</span> <span class="s1">&#39;&lt;SRDF content&gt;&#39;</span><span class="p">},</span>
+         <span class="p">{</span><span class="s1">&#39;kinematics.yaml&#39;</span><span class="p">:</span> <span class="s1">&#39;&lt;kinematics config&gt;&#39;</span><span class="p">},</span>
+         <span class="p">{</span><span class="s1">&#39;moveit_controllers.yaml&#39;</span><span class="p">:</span> <span class="s1">&#39;&lt;controllers config&gt;&#39;</span><span class="p">}</span>
+   <span class="p">]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="setting-up-static-tf">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink">Setting Up Static TF</a><a class="headerlink" href="#setting-up-static-tf" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Include a static transform publisher in the launch file:</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">static_tf</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
+   <span class="n">package</span><span class="o">=</span><span class="s1">&#39;tf2_ros&#39;</span><span class="p">,</span>
+   <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;static_transform_publisher&#39;</span><span class="p">,</span>
+   <span class="n">name</span><span class="o">=</span><span class="s1">&#39;static_transform_publisher&#39;</span><span class="p">,</span>
+   <span class="n">arguments</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;--frame-id&#39;</span><span class="p">,</span> <span class="s1">&#39;world&#39;</span><span class="p">,</span> <span class="s1">&#39;--child-frame-id&#39;</span><span class="p">,</span> <span class="s1">&#39;base_link&#39;</span><span class="p">]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="publishing-robot-state">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">Publishing Robot State</a><a class="headerlink" href="#publishing-robot-state" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Use the <cite>robot_state_publisher</cite> to publish the robot’s state:</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">robot_state_publisher</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
+   <span class="n">package</span><span class="o">=</span><span class="s1">&#39;robot_state_publisher&#39;</span><span class="p">,</span>
+   <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;robot_state_publisher&#39;</span><span class="p">,</span>
+   <span class="n">name</span><span class="o">=</span><span class="s1">&#39;robot_state_publisher&#39;</span><span class="p">,</span>
+   <span class="n">parameters</span><span class="o">=</span><span class="p">[{</span><span class="s1">&#39;robot_description&#39;</span><span class="p">:</span> <span class="s1">&#39;&lt;URDF content&gt;&#39;</span><span class="p">}]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="using-ros2-control-with-fakesystem">
+<h3><a class="toc-backref" href="#id8" role="doc-backlink">Using ros2_control with FakeSystem</a><a class="headerlink" href="#using-ros2-control-with-fakesystem" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Set up <cite>ros2_control</cite> with a fake system for simulation:</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ros2_controllers_path</span> <span class="o">=</span> <span class="s1">&#39;&lt;path to ros2_controllers.yaml&gt;&#39;</span>
+<span class="n">ros2_control_node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span>
+   <span class="n">package</span><span class="o">=</span><span class="s1">&#39;controller_manager&#39;</span><span class="p">,</span>
+   <span class="n">executable</span><span class="o">=</span><span class="s1">&#39;ros2_control_node&#39;</span><span class="p">,</span>
+   <span class="n">parameters</span><span class="o">=</span><span class="p">[</span><span class="n">ros2_controllers_path</span><span class="p">],</span>
+   <span class="n">remappings</span><span class="o">=</span><span class="p">[</span>
+         <span class="p">(</span><span class="s1">&#39;/controller_manager/robot_description&#39;</span><span class="p">,</span> <span class="s1">&#39;/robot_description&#39;</span><span class="p">)</span>
+   <span class="p">]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="loading-controllers">
+<h3><a class="toc-backref" href="#id9" role="doc-backlink">Loading Controllers</a><a class="headerlink" href="#loading-controllers" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Load the necessary controllers for the robotic arm:</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">load_controllers</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">controller</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;arm_controller&#39;</span><span class="p">,</span> <span class="s1">&#39;joint_state_broadcaster&#39;</span><span class="p">]:</span>
+   <span class="n">load_controllers</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+         <span class="n">ExecuteProcess</span><span class="p">(</span>
+            <span class="n">cmd</span><span class="o">=</span><span class="p">[</span><span class="s1">&#39;ros2 run controller_manager spawner&#39;</span><span class="p">,</span> <span class="n">controller</span><span class="p">],</span>
+            <span class="n">shell</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">output</span><span class="o">=</span><span class="s1">&#39;screen&#39;</span>
+         <span class="p">)</span>
+   <span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="launching-gazebo">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">Launching Gazebo</a><a class="headerlink" href="#launching-gazebo" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Include Gazebo launch commands to run the simulation:</p></li>
+</ol>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span> <span class="nn">launch.actions</span> <span class="kn">import</span> <span class="n">IncludeLaunchDescription</span>
+<span class="kn">from</span> <span class="nn">launch.launch_description_sources</span> <span class="kn">import</span> <span class="n">PythonLaunchDescriptionSource</span>
+<span class="kn">from</span> <span class="nn">ament_index_python.packages</span> <span class="kn">import</span> <span class="n">get_package_share_directory</span>
+<span class="kn">import</span> <span class="nn">os</span>
+
+<span class="n">gazebo</span> <span class="o">=</span> <span class="n">IncludeLaunchDescription</span><span class="p">(</span>
+   <span class="n">PythonLaunchDescriptionSource</span><span class="p">(</span>
+         <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">get_package_share_directory</span><span class="p">(</span><span class="s1">&#39;gazebo_ros&#39;</span><span class="p">),</span> <span class="s1">&#39;launch&#39;</span><span class="p">,</span> <span class="s1">&#39;gazebo.launch.py&#39;</span><span class="p">)</span>
+   <span class="p">)</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p>Combining all these components into a single launch file will allow you to simulate the robotic arm in a comprehensive manner.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="Moveit2.html" class="btn btn-neutral float-left" title="Integrating MoveIt2" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Hardware_interface.html" class="btn btn-neutral float-right" title="Hardware Interface" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Yazid Musthafa.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

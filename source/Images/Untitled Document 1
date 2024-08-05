@@ -1,0 +1,9 @@
+
+. install/setup.bash
+
+export ROS_PACKAGE_PATH=$ROS_PACKAGE_PATH:/home/yazidmusthafa/hardware_interfacing_ws/src
+
+ echo $ROS_PACKAGE_PATH
+
+ ros2 run robot_state_publisher robot_state_publisher /home/yazidmusthafa/hardware_interfacing_ws/src/robotic_arm/urdf/robotic_arm.urdf
+

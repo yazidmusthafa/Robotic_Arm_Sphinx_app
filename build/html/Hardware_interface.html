@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware Interface &mdash; Robotic Arm Development RoadMap 1.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+
+  
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=f2a433a1"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Advanced Topics" href="Advanced_topics.html" />
+    <link rel="prev" title="Launch File and Workflow" href="launch.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Robotic Arm Development RoadMap
+              <img src="_static/logo.jpg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Getting_started_with_ros2.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Getting_started_with_ros2.html#installing-ros2">Installing ROS2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting_started_with_ros2.html#setting-up-the-workspace">Setting up the Workspace</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Getting_started_with_ros2.html#creating-a-ros2-package">Creating a ROS2 Package</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="URDF.html">Visualizing the URDF Model in Rviz2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="URDF.html#introduction-to-urdf">Introduction to URDF</a></li>
+<li class="toctree-l2"><a class="reference internal" href="URDF.html#setting-up-rviz2">Setting up RViz2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="URDF.html#id1">Visualizing the URDF Model in RViz2</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Gazebo.html">Spawning Model in Gazebo</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Gazebo.html#setting-up-gazebo">Setting up Gazebo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Gazebo.html#launching-the-urdf-model-in-gazebo">Launching the URDF Model in Gazebo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Gazebo.html#interacting-with-the-model-in-gazebo">Interacting with the Model in Gazebo</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Moveit2.html">Integrating MoveIt2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#introduction-to-moveit">Introduction to MoveIt</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#setting-up-robotic-arm-using-moveit-setup-assistant">Setting up Robotic Arm using MoveIt Setup Assistant</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#understanding-configuration-files">Understanding Configuration Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#understanding-demo-launch-py">Understanding demo.launch.py</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Moveit2.html#planning-and-executing-trajectory-motions-in-rviz2">Planning and Executing Trajectory Motions in RViz2</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="launch.html">Launch File and Workflow</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="launch.html#overview-of-launch-files">Overview of Launch Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="launch.html#writing-launch-file-for-simulation">Writing Launch File for Simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#starting-move-group-node">Starting Move Group Node</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#configuring-rviz2-with-moveit">Configuring RViz2 with MoveIt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#setting-up-static-tf">Setting Up Static TF</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#publishing-robot-state">Publishing Robot State</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#using-ros2-control-with-fakesystem">Using ros2_control with FakeSystem</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#loading-controllers">Loading Controllers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#launching-gazebo">Launching Gazebo</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Hardware Interface</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#introduction-to-hardware-interface">Introduction to Hardware Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuring-the-hardware-interface">Configuring the Hardware Interface</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#writing-a-hardware-component">Writing a Hardware Component</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#setting-up-arduino-communication-file-hpp">Setting up Arduino Communication File (.hpp)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#connecting-to-the-physical-robot">Connecting to the Physical Robot</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Advanced_topics.html">Advanced Topics</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Advanced_topics.html#adding-sensors-to-the-urdf-model">Adding Sensors to the URDF Model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced_topics.html#advanced-motion-planning-with-moveit">Advanced Motion Planning with MoveIt</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Advanced_topics.html#cartesian-trajectory-planning">Cartesian Trajectory Planning</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Advanced_topics.html#optimizing-the-hardware-interface">Optimizing the Hardware Interface</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Troubleshooting_FAQs.html">Troubleshooting and FAQs</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Troubleshooting_FAQs.html#common-issues-and-solutions">Common Issues and Solutions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="Troubleshooting_FAQs.html#frequently-asked-questions">Frequently Asked Questions</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Robotic Arm Development RoadMap</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Hardware Interface</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/Hardware_interface.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="hardware-interface">
+<h1>Hardware Interface<a class="headerlink" href="#hardware-interface" title="Link to this heading"></a></h1>
+<nav class="contents local" id="contents">
+<p class="topic-title">Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#introduction-to-hardware-interface" id="id1">Introduction to Hardware Interface</a></p></li>
+<li><p><a class="reference internal" href="#configuring-the-hardware-interface" id="id2">Configuring the Hardware Interface</a></p>
+<ul>
+<li><p><a class="reference internal" href="#writing-a-hardware-component" id="id3">Writing a Hardware Component</a></p></li>
+<li><p><a class="reference internal" href="#setting-up-arduino-communication-file-hpp" id="id4">Setting up Arduino Communication File (.hpp)</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#connecting-to-the-physical-robot" id="id5">Connecting to the Physical Robot</a></p></li>
+</ul>
+</nav>
+<section id="introduction-to-hardware-interface">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">Introduction to Hardware Interface</a><a class="headerlink" href="#introduction-to-hardware-interface" title="Link to this heading"></a></h2>
+<p>A hardware interface in ROS2 provides a bridge between the robot’s hardware components and the ROS2 control framework. It allows for seamless communication and control of the robot’s actuators and sensors.</p>
+<ul class="simple">
+<li><p>The hardware interface defines how commands are sent to and read from the robot’s hardware.</p></li>
+<li><p>It involves writing custom drivers or using existing ones to interact with the robot’s components.</p></li>
+</ul>
+</section>
+<section id="configuring-the-hardware-interface">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Configuring the Hardware Interface</a><a class="headerlink" href="#configuring-the-hardware-interface" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Define the hardware interface in the <cite>ros2_control</cite> configuration file (<cite>ros2_controllers.yaml</cite>):</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">hardware</span><span class="p">:</span>
+<span class="w">   </span><span class="nt">plugins</span><span class="p">:</span>
+<span class="w">   </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ros2_control/YourHardwareInterface&quot;</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;your_hardware_interface&quot;</span><span class="p p-Indicator">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><dl class="simple">
+<dt>Implement the necessary hardware interface methods in your custom driver:</dt><dd><ul class="simple">
+<li><p><cite>read()</cite>: Read sensor data from the hardware.</p></li>
+<li><p><cite>write()</cite>: Send actuator commands to the hardware.</p></li>
+<li><p><cite>configure()</cite>: Set up the hardware interface.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ol>
+<section id="writing-a-hardware-component">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink">Writing a Hardware Component</a><a class="headerlink" href="#writing-a-hardware-component" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Create a custom hardware component for the robotic arm by implementing the hardware interface:</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hardware_interface/robot_hardware.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rclcpp/rclcpp.hpp&gt;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">YourHardwareInterface</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">RobotHardware</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">   </span><span class="n">YourHardwareInterface</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
+<span class="w">   </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">configure</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">HardwareInfo</span><span class="w"> </span><span class="o">&amp;</span><span class="n">info</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">   </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">start</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">   </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">stop</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">   </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">read</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="w">   </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">write</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="setting-up-arduino-communication-file-hpp">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">Setting up Arduino Communication File (.hpp)</a><a class="headerlink" href="#setting-up-arduino-communication-file-hpp" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Create a header file for Arduino communication:</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifndef ARDUINO_COMMUNICATION_HPP</span>
+<span class="cp">#define ARDUINO_COMMUNICATION_HPP</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rclcpp/rclcpp.hpp&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;serial/serial.h&gt;</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">ArduinoCommunication</span>
+<span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">   </span><span class="n">ArduinoCommunication</span><span class="p">();</span>
+<span class="w">   </span><span class="kt">void</span><span class="w"> </span><span class="nf">initialize</span><span class="p">();</span>
+<span class="w">   </span><span class="kt">void</span><span class="w"> </span><span class="nf">sendCommand</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">command</span><span class="p">);</span>
+<span class="w">   </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">receiveResponse</span><span class="p">();</span>
+
+<span class="k">private</span><span class="o">:</span>
+<span class="w">   </span><span class="n">serial</span><span class="o">::</span><span class="n">Serial</span><span class="w"> </span><span class="n">arduino_</span><span class="p">;</span>
+<span class="p">};</span>
+
+<span class="cp">#endif </span><span class="c1">// ARDUINO_COMMUNICATION_HPP</span>
+</pre></div>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><p>Implement the methods to handle communication with Arduino:</p></li>
+</ol>
+<blockquote>
+<div><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;arduino_communication.hpp&quot;</span>
+
+<span class="n">ArduinoCommunication</span><span class="o">::</span><span class="n">ArduinoCommunication</span><span class="p">()</span>
+<span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="n">arduino_</span><span class="p">(</span><span class="s">&quot;/dev/ttyACM0&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">9600</span><span class="p">,</span><span class="w"> </span><span class="n">serial</span><span class="o">::</span><span class="n">Timeout</span><span class="o">::</span><span class="n">simpleTimeout</span><span class="p">(</span><span class="mi">1000</span><span class="p">))</span><span class="w"> </span><span class="p">{}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">ArduinoCommunication</span><span class="o">::</span><span class="n">initialize</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">arduino_</span><span class="p">.</span><span class="n">isOpen</span><span class="p">())</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">         </span><span class="n">arduino_</span><span class="p">.</span><span class="n">open</span><span class="p">();</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="n">ArduinoCommunication</span><span class="o">::</span><span class="n">sendCommand</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">command</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">   </span><span class="n">arduino_</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">command</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">ArduinoCommunication</span><span class="o">::</span><span class="n">receiveResponse</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="n">arduino_</span><span class="p">.</span><span class="n">readline</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+</section>
+<section id="connecting-to-the-physical-robot">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Connecting to the Physical Robot</a><a class="headerlink" href="#connecting-to-the-physical-robot" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Connect the physical robotic arm to your computer using the appropriate hardware interfaces (e.g., USB, Ethernet).</p></li>
+<li><dl class="simple">
+<dt>Launch the hardware interface node to start communicating with the robot:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">`bash</span>
+<span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">your_package</span> <span class="pre">your_hardware_interface_node</span>
+<span class="pre">`</span></code></p>
+</dd>
+</dl>
+</li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="launch.html" class="btn btn-neutral float-left" title="Launch File and Workflow" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="Advanced_topics.html" class="btn btn-neutral float-right" title="Advanced Topics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2024, Yazid Musthafa.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
