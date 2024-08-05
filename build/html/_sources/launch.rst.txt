@@ -146,23 +146,23 @@ Loading Controllers
             )
       )
 
-Launching Gazebo
-^^^^^^^^^^^^^^^^
+.. Launching Gazebo
+.. ^^^^^^^^^^^^^^^^
 
-1. Include Gazebo launch commands to run the simulation:
+.. 1. Include Gazebo launch commands to run the simulation:
 
-.. code-block:: python
+.. .. code-block:: python
 
-   from launch.actions import IncludeLaunchDescription
-   from launch.launch_description_sources import PythonLaunchDescriptionSource
-   from ament_index_python.packages import get_package_share_directory
-   import os
+..    from launch.actions import IncludeLaunchDescription
+..    from launch.launch_description_sources import PythonLaunchDescriptionSource
+..    from ament_index_python.packages import get_package_share_directory
+..    import os
 
-   gazebo = IncludeLaunchDescription(
-      PythonLaunchDescriptionSource(
-            os.path.join(get_package_share_directory('gazebo_ros'), 'launch', 'gazebo.launch.py')
-      )
-   )
+..    gazebo = IncludeLaunchDescription(
+..       PythonLaunchDescriptionSource(
+..             os.path.join(get_package_share_directory('gazebo_ros'), 'launch', 'gazebo.launch.py')
+..       )
+..    )
 
 Combining all these components into a single launch file will allow you to simulate the robotic arm in a comprehensive manner.
 
