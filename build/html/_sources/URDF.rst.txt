@@ -54,6 +54,15 @@ Visualizing the URDF Model in RViz2
 * By doing this, the GitHub repo will be cloned into this repo by overwriting any files havig same name. (Example: CMakeLists.txt, package.xml, etc..)
 * I recommend to delete the install, build and log folders from the workspace so that the colcon build will be clean.
 
+3. Make the following change in the CMakeLists.txt, So that the folers will be visible for ros2 nodes.
+
+.. code-block:: cmake
+
+    install(
+        DIRECTORY launch src urdf meshes
+        DESTINATION share/${PROJECT_NAME}
+    )
+
 .. note::
     Before going into next Step, just go through the workflow of the Visualization and simulation process.
 
@@ -64,7 +73,7 @@ Visualizing the URDF Model in RViz2
 
 * The Diagram shows that the joint_states is handled by a plugin from gazebo. But for now, we are using a different approach.
 
-3. Create a node that will publish the Description of Robot(URDF) into /robot_description topic. This is achieved by Providing robot_state_publisher node with the Path to the URDF. 
+4. Create a node that will publish the Description of Robot(URDF) into /robot_description topic. This is achieved by Providing robot_state_publisher node with the Path to the URDF. 
 * This is performed so that every node can access the ''Robot Description'' by subscribing to the topic.
 
 .. code-block:: bash
@@ -73,7 +82,7 @@ Visualizing the URDF Model in RViz2
 
     ros2 run robot_state_publisher robot_state_publisher ~/robo_ws/src/robotic_arm/urdf/robotic_arm.urdf
 
-4. Now, we have to publish the joint states which will contain the details about the postion, velocity and effort of each joint.
+5. Now, we have to publish the joint states which will contain the details about the postion, velocity and effort of each joint.
 
 * For that open a new terminal and run the following:
 
@@ -84,7 +93,7 @@ Visualizing the URDF Model in RViz2
 This node will create a Graphical User Interface(GUI) where the user can move each joints upto their limits.
 
    
-5. Now, open a new terminal and source the workspace that contain the robotic_arm package. After that Launch Rviz2.
+6. Now, open a new terminal and source the workspace that contain the robotic_arm package. After that Launch Rviz2.
  
 .. code-block:: bash
  
@@ -95,7 +104,7 @@ This node will create a Graphical User Interface(GUI) where the user can move ea
 * In RViz2, add a ``Robot Model`` display and set the ``Description Topic`` parameter to ``/robot_description`` (topic).
 * Right now the robot displayed, in the Rviz, might seem broken. To fix this, change the ``Fixed Frame`` in the Global Options into ``base_link``.
 
-6. You can now play with GUI and see the Robotic Arm moving.
+7. You can now play with GUI and see the Robotic Arm moving.
 
 .. note::
 
