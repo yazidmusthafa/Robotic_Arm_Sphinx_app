@@ -76,5 +76,5 @@ Creating a ROS2 Package
 
 .. code-block:: bash
 
-    . install/setup/bash
+    . install/setup.bash
 

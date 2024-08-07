@@ -86,6 +86,7 @@
 <li class="toctree-l3"><a class="reference internal" href="launch.html#publishing-robot-state">Publishing Robot State</a></li>
 <li class="toctree-l3"><a class="reference internal" href="launch.html#using-ros2-control-with-fakesystem">Using ros2_control with FakeSystem</a></li>
 <li class="toctree-l3"><a class="reference internal" href="launch.html#loading-controllers">Loading Controllers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#changes-in-cmakelists-txt">Changes in CMakeLists.txt</a></li>
 </ul>
 </li>
 </ul>
@@ -217,11 +218,13 @@ colcon<span class="w"> </span>build
 <a class="reference internal image-reference" href="_images/Rviz_Workflow.png"><img alt="rviz_visualization_workflow" src="_images/Rviz_Workflow.png" style="width: 768.0px; height: 432.0px;" /></a>
 </figure>
 <ul class="simple">
-<li><p>The Diagram have included which gives out the joint_states using a plugin. But now, we are using a different approach.</p></li>
+<li><p>The Diagram shows that the joint_states is handled by a plugin from gazebo. But for now, we are using a different approach.</p></li>
 </ul>
 <p>3. Create a node that will publish the Description of Robot(URDF) into /robot_description topic. This is achieved by Providing robot_state_publisher node with the Path to the URDF.
 * This is performed so that every node can access the ‘’Robot Description’’ by subscribing to the topic.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>run<span class="w"> </span>robot_state_publisher<span class="w"> </span>robot_state_publisher<span class="w"> </span>~/robo_ws/src/robotic_arm/urdf/robotic_arm.urdf
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-humble-joint-state-publisher-gui
+
+ros2<span class="w"> </span>run<span class="w"> </span>robot_state_publisher<span class="w"> </span>robot_state_publisher<span class="w"> </span>~/robo_ws/src/robotic_arm/urdf/robotic_arm.urdf
 </pre></div>
 </div>
 <ol class="arabic simple" start="4">

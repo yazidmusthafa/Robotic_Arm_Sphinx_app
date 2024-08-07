@@ -62,12 +62,14 @@ Visualizing the URDF Model in RViz2
     :alt: rviz_visualization_workflow
     :scale: 40%
 
-* The Diagram have included which gives out the joint_states using a plugin. But now, we are using a different approach.
+* The Diagram shows that the joint_states is handled by a plugin from gazebo. But for now, we are using a different approach.
 
 3. Create a node that will publish the Description of Robot(URDF) into /robot_description topic. This is achieved by Providing robot_state_publisher node with the Path to the URDF. 
 * This is performed so that every node can access the ''Robot Description'' by subscribing to the topic.
 
 .. code-block:: bash
+
+    sudo apt install ros-humble-joint-state-publisher-gui 
 
     ros2 run robot_state_publisher robot_state_publisher ~/robo_ws/src/robotic_arm/urdf/robotic_arm.urdf
 
