@@ -13,12 +13,32 @@ Launch files in ROS2 are used to start multiple nodes and configure their parame
 - Launch files are written in Python and use the `launch` library.
 - They can include other launch files, set parameters, and define node configurations.
 
+Getting Ready
+--------------
+
+* Before we start, we have to clone some files from a repo, so that we'll have evrything to do our next steps.
+
+.. code-block:: bash
+   
+   # Change the package name according to your setup while Configuring moveit using Setup_Assistant.
+   cd ~/robo_ws/src/moveit_robotic_arm
+
+.. code-block:: bash
+
+   git init
+   git remote add origin https://github.com/yazidmusthafa/Launch_and_Hardware_Interface_Files_for_Documentation.git
+   git fetch origin
+   git checkout -f origin/main
+   cd ../..
+   colcon build
+   . install/setup.bash
+
 Writing Launch File for Simulation
 ----------------------------------
 
 Create a comprehensive launch file that includes all necessary nodes and configurations for simulating the robotic arm.
 
-* Complete laucnh file is available in the `GitHub repo. <https://github.com/yazidmusthafa/Robotic_Arm_development_Documentation_Files.git>`_
+* Complete launch file is available in the `GitHub repo. <https://github.com/yazidmusthafa/Launch_and_Hardware_Interface_Files_for_Documentation.git>`_
 
 Configuring Moveit2
 ^^^^^^^^^^^^^^^^^^^^

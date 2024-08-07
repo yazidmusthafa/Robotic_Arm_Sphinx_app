@@ -54,7 +54,7 @@ Visualizing the URDF Model in RViz2
 * By doing this, the GitHub repo will be cloned into this repo by overwriting any files havig same name. (Example: CMakeLists.txt, package.xml, etc..)
 * I recommend to delete the install, build and log folders from the workspace so that the colcon build will be clean.
 
-3. Make the following change in the CMakeLists.txt, So that the folers will be visible for ros2 nodes.
+3. Make the following change in the CMakeLists.txt, So that the folders will be visible for ros2 nodes.
 
 .. code-block:: cmake
 
@@ -74,12 +74,12 @@ Visualizing the URDF Model in RViz2
 * The Diagram shows that the joint_states is handled by a plugin from gazebo. But for now, we are using a different approach.
 
 4. Create a node that will publish the Description of Robot(URDF) into /robot_description topic. This is achieved by Providing robot_state_publisher node with the Path to the URDF. 
+
 * This is performed so that every node can access the ''Robot Description'' by subscribing to the topic.
 
 .. code-block:: bash
 
     sudo apt install ros-humble-joint-state-publisher-gui 
-
     ros2 run robot_state_publisher robot_state_publisher ~/robo_ws/src/robotic_arm/urdf/robotic_arm.urdf
 
 5. Now, we have to publish the joint states which will contain the details about the postion, velocity and effort of each joint.
@@ -100,8 +100,8 @@ This node will create a Graphical User Interface(GUI) where the user can move ea
     source ~/robo_ws/install/setup.bash
     rviz2
 
-* The reason for sourcing the workspace before running Rviz is for making the Rviz2 capable of detecting the STL files in the directory.
-* In RViz2, add a ``Robot Model`` display and set the ``Description Topic`` parameter to ``/robot_description`` (topic).
+* The reason for sourcing the workspace before running Rviz2 is for making it capable of detecting the STL files in the directory.
+* In Rviz2, add a ``Robot Model`` display and set the ``Description Topic`` parameter to ``/robot_description`` (topic).
 * Right now the robot displayed, in the Rviz, might seem broken. To fix this, change the ``Fixed Frame`` in the Global Options into ``base_link``.
 
 7. You can now play with GUI and see the Robotic Arm moving.

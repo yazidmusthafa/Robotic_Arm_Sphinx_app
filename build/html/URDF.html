@@ -211,7 +211,7 @@ colcon<span class="w"> </span>build
 <li><p>I recommend to delete the install, build and log folders from the workspace so that the colcon build will be clean.</p></li>
 </ul>
 <ol class="arabic simple" start="3">
-<li><p>Make the following change in the CMakeLists.txt, So that the folers will be visible for ros2 nodes.</p></li>
+<li><p>Make the following change in the CMakeLists.txt, So that the folders will be visible for ros2 nodes.</p></li>
 </ol>
 <div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">install</span><span class="p">(</span>
 <span class="w">    </span><span class="s">DIRECTORY</span><span class="w"> </span><span class="s">launch</span><span class="w"> </span><span class="s">src</span><span class="w"> </span><span class="s">urdf</span><span class="w"> </span><span class="s">meshes</span>
@@ -229,10 +229,13 @@ colcon<span class="w"> </span>build
 <ul class="simple">
 <li><p>The Diagram shows that the joint_states is handled by a plugin from gazebo. But for now, we are using a different approach.</p></li>
 </ul>
-<p>4. Create a node that will publish the Description of Robot(URDF) into /robot_description topic. This is achieved by Providing robot_state_publisher node with the Path to the URDF.
-* This is performed so that every node can access the ‘’Robot Description’’ by subscribing to the topic.</p>
+<ol class="arabic simple" start="4">
+<li><p>Create a node that will publish the Description of Robot(URDF) into /robot_description topic. This is achieved by Providing robot_state_publisher node with the Path to the URDF.</p></li>
+</ol>
+<ul class="simple">
+<li><p>This is performed so that every node can access the ‘’Robot Description’’ by subscribing to the topic.</p></li>
+</ul>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ros-humble-joint-state-publisher-gui
-
 ros2<span class="w"> </span>run<span class="w"> </span>robot_state_publisher<span class="w"> </span>robot_state_publisher<span class="w"> </span>~/robo_ws/src/robotic_arm/urdf/robotic_arm.urdf
 </pre></div>
 </div>
@@ -254,8 +257,8 @@ rviz2
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>The reason for sourcing the workspace before running Rviz is for making the Rviz2 capable of detecting the STL files in the directory.</p></li>
-<li><p>In RViz2, add a <code class="docutils literal notranslate"><span class="pre">Robot</span> <span class="pre">Model</span></code> display and set the <code class="docutils literal notranslate"><span class="pre">Description</span> <span class="pre">Topic</span></code> parameter to <code class="docutils literal notranslate"><span class="pre">/robot_description</span></code> (topic).</p></li>
+<li><p>The reason for sourcing the workspace before running Rviz2 is for making it capable of detecting the STL files in the directory.</p></li>
+<li><p>In Rviz2, add a <code class="docutils literal notranslate"><span class="pre">Robot</span> <span class="pre">Model</span></code> display and set the <code class="docutils literal notranslate"><span class="pre">Description</span> <span class="pre">Topic</span></code> parameter to <code class="docutils literal notranslate"><span class="pre">/robot_description</span></code> (topic).</p></li>
 <li><p>Right now the robot displayed, in the Rviz, might seem broken. To fix this, change the <code class="docutils literal notranslate"><span class="pre">Fixed</span> <span class="pre">Frame</span></code> in the Global Options into <code class="docutils literal notranslate"><span class="pre">base_link</span></code>.</p></li>
 </ul>
 <ol class="arabic simple" start="7">

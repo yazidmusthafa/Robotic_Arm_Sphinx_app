@@ -8,7 +8,7 @@ Integrating MoveIt2
 Introduction to MoveIt
 ----------------------
 
-MoveIt is a powerful motion planning framework for ROS2. It provides tools and libraries for kinematics, planning, manipulation, perception, and control.
+MoveIt is a powerful motion planning framework for ROS2. It provides tools and libraries for kinematics, planning, manipulation and control.
 
 - MoveIt can be used to plan and execute motion trajectories for robotic arms.
 - It integrates with various robot description formats and hardware interfaces.
@@ -38,6 +38,10 @@ Setting up Robotic Arm using MoveIt Setup Assistant
     - Generate the MoveIt configuration package.
     - Refer this `link <https://youtu.be/8Znr7Zg7FFQ?si=fa14DVkhRw23TDzB>`_ to have a broad understanding
 
+.. note::
+
+    While Generating the package in `moveit_setup_assistant` Generate the package into a new package, in the ``src`` of same workspace(robo_ws), with a new name, Example: ``moveit_robotic_arm``.  
+
 Understanding Configuration Files
 ---------------------------------
 
@@ -48,7 +52,7 @@ Understanding Configuration Files
 Understanding demo.launch.py
 ----------------------------
 
-Break down the `demo.launch.py` file to understand its components and purpose:
+Break down the ``demo.launch.py`` file to understand its components and purpose:
 
 - Initialize the Move Group node.
 - Load the robot's description and semantic description.
@@ -61,10 +65,15 @@ Planning and Executing Trajectory Motions in RViz2
 
 .. code-block:: bash
 
-    ros2 launch your_moveit_package demo.launch.py
+    cd ~/robo_ws
+    colcon build
+    . install/setup.bash
+    ros2 launch moveit_robotic_arm demo.launch.py
+
+* Change the name of `moveit_robotic_arm` according to the package name you have given.
 
 2. Use the RViz2 interface to plan and execute trajectories:
     - Select target poses for the end effector, by moving the Interactive Marker.
     - Plan and visualize the trajectory.
     - Execute the planned trajectory.
-    - If you can't move the robot using interactive marker, Select the Approx IK Solutions in Rviz `motion Planning` Panel.
+    - If you can't move the robot using interactive marker, Select the Approx IK Solutions in Rviz ``motion Planning`` Panel.
