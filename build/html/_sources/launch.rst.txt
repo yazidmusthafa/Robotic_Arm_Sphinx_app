@@ -146,6 +146,20 @@ Loading Controllers
             )
       )
 
+Changes in CMakeLists.txt
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. note::
+
+   The changes suggested below is only necessary if your original files of URDF and meshes is present is this package.
+
+.. code-block:: cmake
+
+   install(
+   DIRECTORY launch urdf meshes
+   DESTINATION share/${PROJECT_NAME}
+   )
+
 .. Launching Gazebo
 .. ^^^^^^^^^^^^^^^^
 

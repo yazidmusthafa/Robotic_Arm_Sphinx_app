@@ -79,24 +79,32 @@
 <li class="toctree-l1"><a class="reference internal" href="launch.html">Launch File and Workflow</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="launch.html#overview-of-launch-files">Overview of Launch Files</a></li>
 <li class="toctree-l2"><a class="reference internal" href="launch.html#writing-launch-file-for-simulation">Writing Launch File for Simulation</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#configuring-moveit2">Configuring Moveit2</a></li>
 <li class="toctree-l3"><a class="reference internal" href="launch.html#starting-move-group-node">Starting Move Group Node</a></li>
 <li class="toctree-l3"><a class="reference internal" href="launch.html#configuring-rviz2-with-moveit">Configuring RViz2 with MoveIt</a></li>
 <li class="toctree-l3"><a class="reference internal" href="launch.html#setting-up-static-tf">Setting Up Static TF</a></li>
 <li class="toctree-l3"><a class="reference internal" href="launch.html#publishing-robot-state">Publishing Robot State</a></li>
 <li class="toctree-l3"><a class="reference internal" href="launch.html#using-ros2-control-with-fakesystem">Using ros2_control with FakeSystem</a></li>
 <li class="toctree-l3"><a class="reference internal" href="launch.html#loading-controllers">Loading Controllers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="launch.html#launching-gazebo">Launching Gazebo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="launch.html#changes-in-cmakelists-txt">Changes in CMakeLists.txt</a></li>
 </ul>
 </li>
 </ul>
 </li>
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Hardware Interface</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#introduction-to-hardware-interface">Introduction to Hardware Interface</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#configuring-the-hardware-interface">Configuring the Hardware Interface</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#writing-a-hardware-component">Writing a Hardware Component</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#setting-up-arduino-communication-file-hpp">Setting up Arduino Communication File (.hpp)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuring-the-hardware-interface">Configuring the Hardware Interface</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#writing-a-hardware-component">Writing a Hardware Component</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#initialization">Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#state-interfaces">State Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#command-interfaces">Command Interfaces</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#configuration">Configuration</a></li>
 </ul>
 </li>
+<li class="toctree-l2"><a class="reference internal" href="#reading-from-hardware">Reading from Hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#writing-to-hardware">Writing to Hardware</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#plugin-registration">Plugin Registration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#changes-on-cmakelists-txt">Changes on CMakeLists.txt</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#connecting-to-the-physical-robot">Connecting to the Physical Robot</a></li>
 </ul>
 </li>
@@ -146,13 +154,20 @@
 <p class="topic-title">Contents</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="#introduction-to-hardware-interface" id="id1">Introduction to Hardware Interface</a></p></li>
-<li><p><a class="reference internal" href="#configuring-the-hardware-interface" id="id2">Configuring the Hardware Interface</a></p>
+<li><p><a class="reference internal" href="#configuring-the-hardware-interface" id="id2">Configuring the Hardware Interface</a></p></li>
+<li><p><a class="reference internal" href="#writing-a-hardware-component" id="id3">Writing a Hardware Component</a></p>
 <ul>
-<li><p><a class="reference internal" href="#writing-a-hardware-component" id="id3">Writing a Hardware Component</a></p></li>
-<li><p><a class="reference internal" href="#setting-up-arduino-communication-file-hpp" id="id4">Setting up Arduino Communication File (.hpp)</a></p></li>
+<li><p><a class="reference internal" href="#initialization" id="id4">Initialization</a></p></li>
+<li><p><a class="reference internal" href="#state-interfaces" id="id5">State Interfaces</a></p></li>
+<li><p><a class="reference internal" href="#command-interfaces" id="id6">Command Interfaces</a></p></li>
+<li><p><a class="reference internal" href="#configuration" id="id7">Configuration</a></p></li>
 </ul>
 </li>
-<li><p><a class="reference internal" href="#connecting-to-the-physical-robot" id="id5">Connecting to the Physical Robot</a></p></li>
+<li><p><a class="reference internal" href="#reading-from-hardware" id="id8">Reading from Hardware</a></p></li>
+<li><p><a class="reference internal" href="#writing-to-hardware" id="id9">Writing to Hardware</a></p></li>
+<li><p><a class="reference internal" href="#plugin-registration" id="id10">Plugin Registration</a></p></li>
+<li><p><a class="reference internal" href="#changes-on-cmakelists-txt" id="id11">Changes on CMakeLists.txt</a></p></li>
+<li><p><a class="reference internal" href="#connecting-to-the-physical-robot" id="id12">Connecting to the Physical Robot</a></p></li>
 </ul>
 </nav>
 <section id="introduction-to-hardware-interface">
@@ -166,120 +181,324 @@
 <section id="configuring-the-hardware-interface">
 <h2><a class="toc-backref" href="#id2" role="doc-backlink">Configuring the Hardware Interface</a><a class="headerlink" href="#configuring-the-hardware-interface" title="Link to this heading"></a></h2>
 <ol class="arabic simple">
-<li><p>Define the hardware interface in the <cite>ros2_control</cite> configuration file (<cite>ros2_controllers.yaml</cite>):</p></li>
+<li><p>Define the hardware interface in the <cite>ros2_control</cite> configuration file (<cite>robotic_arm.ros2_control.xacro</cite>):</p></li>
 </ol>
-<blockquote>
-<div><div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">hardware</span><span class="p">:</span>
-<span class="w">   </span><span class="nt">plugins</span><span class="p">:</span>
-<span class="w">   </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ros2_control/YourHardwareInterface&quot;</span><span class="p p-Indicator">,</span><span class="nt"> name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;your_hardware_interface&quot;</span><span class="p p-Indicator">}</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;ros2_control</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;${name}&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;system&quot;</span><span class="nt">&gt;</span>
+<span class="w">   </span><span class="nt">&lt;hardware&gt;</span>
+<span class="w">         </span><span class="nt">&lt;plugin&gt;</span>robotic_arm/RobotSystem<span class="nt">&lt;/plugin&gt;</span>
+<span class="w">         </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;device&quot;</span><span class="nt">&gt;</span>/dev/ttyUSB0<span class="nt">&lt;/param&gt;</span>
+<span class="w">         </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;baud_rate&quot;</span><span class="nt">&gt;</span>115200<span class="nt">&lt;/param&gt;</span>
+<span class="w">         </span><span class="nt">&lt;param</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;timeout_ms&quot;</span><span class="nt">&gt;</span>1000<span class="nt">&lt;/param&gt;</span>
+<span class="w">   </span><span class="nt">&lt;/hardware&gt;</span>
 </pre></div>
 </div>
-</div></blockquote>
 <ol class="arabic simple" start="2">
 <li><dl class="simple">
-<dt>Implement the necessary hardware interface methods in your custom driver:</dt><dd><ul class="simple">
+<dt>Implement the necessary hardware interface methods in your custom driver (Refer folder <cite>hardware</cite> in the repo):</dt><dd><ul class="simple">
 <li><p><cite>read()</cite>: Read sensor data from the hardware.</p></li>
 <li><p><cite>write()</cite>: Send actuator commands to the hardware.</p></li>
 <li><p><cite>configure()</cite>: Set up the hardware interface.</p></li>
+<li><p>Detailed steps are given below.</p></li>
 </ul>
 </dd>
 </dl>
 </li>
 </ol>
-<section id="writing-a-hardware-component">
-<h3><a class="toc-backref" href="#id3" role="doc-backlink">Writing a Hardware Component</a><a class="headerlink" href="#writing-a-hardware-component" title="Link to this heading"></a></h3>
-<ol class="arabic simple">
-<li><p>Create a custom hardware component for the robotic arm by implementing the hardware interface:</p></li>
-</ol>
-<blockquote>
-<div><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;hardware_interface/robot_hardware.hpp&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rclcpp/rclcpp.hpp&gt;</span>
-
-<span class="k">class</span><span class="w"> </span><span class="nc">YourHardwareInterface</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">RobotHardware</span>
-<span class="p">{</span>
-<span class="k">public</span><span class="o">:</span>
-<span class="w">   </span><span class="n">YourHardwareInterface</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
-<span class="w">   </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">configure</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">HardwareInfo</span><span class="w"> </span><span class="o">&amp;</span><span class="n">info</span><span class="p">)</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
-<span class="w">   </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">start</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
-<span class="w">   </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">stop</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
-<span class="w">   </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">read</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
-<span class="w">   </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">write</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
-<span class="p">};</span>
-</pre></div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Make sure that <cite>robotic_arm.xml file</cite> is present in the directory of the package.</p>
 </div>
-</div></blockquote>
 </section>
-<section id="setting-up-arduino-communication-file-hpp">
-<h3><a class="toc-backref" href="#id4" role="doc-backlink">Setting up Arduino Communication File (.hpp)</a><a class="headerlink" href="#setting-up-arduino-communication-file-hpp" title="Link to this heading"></a></h3>
-<ol class="arabic simple">
-<li><p>Create a header file for Arduino communication:</p></li>
-</ol>
-<blockquote>
-<div><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifndef ARDUINO_COMMUNICATION_HPP</span>
-<span class="cp">#define ARDUINO_COMMUNICATION_HPP</span>
-
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;rclcpp/rclcpp.hpp&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;serial/serial.h&gt;</span>
-
-<span class="k">class</span><span class="w"> </span><span class="nc">ArduinoCommunication</span>
+<section id="writing-a-hardware-component">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Writing a Hardware Component</a><a class="headerlink" href="#writing-a-hardware-component" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>We will only explain specifics for this task. Refer <a class="reference external" href="https://control.ros.org/humble/doc/ros2_control/hardware_interface/doc/writing_new_hardware_component.html#writing-a-hardware-component">official documentation</a> for more.</p>
+</div>
+<ul class="simple">
+<li><p>There is are HPP files which will contain the declerations of the variables and functions. Refer <cite>hardware -&gt; include -&gt; robotic_arm</cite></p></li>
+</ul>
+<section id="initialization">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">Initialization</a><a class="headerlink" href="#initialization" title="Link to this heading"></a></h3>
+<p>The <cite>on_init</cite> method is called to initialize the hardware interface. It assigns the size and initial values to joint positions, velocities, and command positions, and reads hardware parameters from the <cite>info</cite> object.
+* We can decide to run the Robotic System in simulation or real hardware, using USE_SIM Environment Variable.
+* The procedure of setting this environment Variable will be given at the end of this session.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="nf">RobotSystem::on_init</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">HardwareInfo</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">info</span><span class="p">)</span>
 <span class="p">{</span>
-<span class="k">public</span><span class="o">:</span>
-<span class="w">   </span><span class="n">ArduinoCommunication</span><span class="p">();</span>
-<span class="w">   </span><span class="kt">void</span><span class="w"> </span><span class="nf">initialize</span><span class="p">();</span>
-<span class="w">   </span><span class="kt">void</span><span class="w"> </span><span class="nf">sendCommand</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">command</span><span class="p">);</span>
-<span class="w">   </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="nf">receiveResponse</span><span class="p">();</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">SystemInterface</span><span class="o">::</span><span class="n">on_init</span><span class="p">(</span><span class="n">info</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CallbackReturn</span><span class="o">::</span><span class="n">SUCCESS</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">CallbackReturn</span><span class="o">::</span><span class="n">ERROR</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
 
-<span class="k">private</span><span class="o">:</span>
-<span class="w">   </span><span class="n">serial</span><span class="o">::</span><span class="n">Serial</span><span class="w"> </span><span class="n">arduino_</span><span class="p">;</span>
-<span class="p">};</span>
+<span class="w">  </span><span class="c1">// robot has 4 joints and 2 interfaces</span>
+<span class="w">  </span><span class="n">joint_position_</span><span class="p">.</span><span class="n">assign</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">  </span><span class="n">joint_velocities_</span><span class="p">.</span><span class="n">assign</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">  </span><span class="n">joint_position_command_</span><span class="p">.</span><span class="n">assign</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
 
-<span class="cp">#endif </span><span class="c1">// ARDUINO_COMMUNICATION_HPP</span>
+<span class="w">  </span><span class="n">cfg_</span><span class="p">.</span><span class="n">device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">info_</span><span class="p">.</span><span class="n">hardware_parameters</span><span class="p">[</span><span class="s">&quot;device&quot;</span><span class="p">];</span>
+<span class="w">  </span><span class="n">cfg_</span><span class="p">.</span><span class="n">baud_rate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">stoi</span><span class="p">(</span><span class="n">info_</span><span class="p">.</span><span class="n">hardware_parameters</span><span class="p">[</span><span class="s">&quot;baud_rate&quot;</span><span class="p">]);</span>
+<span class="w">  </span><span class="n">cfg_</span><span class="p">.</span><span class="n">timeout_ms</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">stoi</span><span class="p">(</span><span class="n">info_</span><span class="p">.</span><span class="n">hardware_parameters</span><span class="p">[</span><span class="s">&quot;timeout_ms&quot;</span><span class="p">]);</span>
+
+<span class="w">  </span><span class="c1">// To get the environment variable Determining the mode of execution</span>
+<span class="w">  </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">use_sim_env</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">getenv</span><span class="p">(</span><span class="s">&quot;USE_SIM&quot;</span><span class="p">);</span>
+<span class="w">  </span><span class="n">use_sim</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">use_sim_env</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">nullptr</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">(</span><span class="n">use_sim_env</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">&quot;true&quot;</span><span class="p">;</span>
+
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">joint</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">info_</span><span class="p">.</span><span class="n">joints</span><span class="p">)</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">interface</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">joint</span><span class="p">.</span><span class="n">state_interfaces</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="n">joint_interfaces</span><span class="p">[</span><span class="n">interface</span><span class="p">.</span><span class="n">name</span><span class="p">].</span><span class="n">push_back</span><span class="p">(</span><span class="n">joint</span><span class="p">.</span><span class="n">name</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">CallbackReturn</span><span class="o">::</span><span class="n">SUCCESS</span><span class="p">;</span>
+<span class="p">}</span>
 </pre></div>
 </div>
-</div></blockquote>
-<ol class="arabic simple" start="2">
-<li><p>Implement the methods to handle communication with Arduino:</p></li>
-</ol>
-<blockquote>
-<div><div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;arduino_communication.hpp&quot;</span>
-
-<span class="n">ArduinoCommunication</span><span class="o">::</span><span class="n">ArduinoCommunication</span><span class="p">()</span>
-<span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="n">arduino_</span><span class="p">(</span><span class="s">&quot;/dev/ttyACM0&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">9600</span><span class="p">,</span><span class="w"> </span><span class="n">serial</span><span class="o">::</span><span class="n">Timeout</span><span class="o">::</span><span class="n">simpleTimeout</span><span class="p">(</span><span class="mi">1000</span><span class="p">))</span><span class="w"> </span><span class="p">{}</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="n">ArduinoCommunication</span><span class="o">::</span><span class="n">initialize</span><span class="p">()</span>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In our case we are not using velocities as command or feedback.</p>
+</div>
+</section>
+<section id="state-interfaces">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">State Interfaces</a><a class="headerlink" href="#state-interfaces" title="Link to this heading"></a></h3>
+<p>The <cite>export_state_interfaces</cite> method exports the state interfaces (feedback signals from sensors or encoders) for the hardware. It creates state interfaces for joint positions and velocities.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">StateInterface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">RobotSystem</span><span class="o">::</span><span class="n">export_state_interfaces</span><span class="p">()</span>
 <span class="p">{</span>
-<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">arduino_</span><span class="p">.</span><span class="n">isOpen</span><span class="p">())</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">StateInterface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">state_interfaces</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">ind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">joint_name</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">joint_interfaces</span><span class="p">[</span><span class="s">&quot;position&quot;</span><span class="p">])</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">state_interfaces</span><span class="p">.</span><span class="n">emplace_back</span><span class="p">(</span><span class="n">joint_name</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;position&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">joint_position_</span><span class="p">[</span><span class="n">ind</span><span class="o">++</span><span class="p">]);</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">state_interfaces</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="command-interfaces">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink">Command Interfaces</a><a class="headerlink" href="#command-interfaces" title="Link to this heading"></a></h3>
+<p>The <cite>export_command_interfaces</cite> method exports the command interfaces for the hardware (Command data for performing an action by the hardware). It creates command interfaces for joint positions.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CommandInterface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">RobotSystem</span><span class="o">::</span><span class="n">export_command_interfaces</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CommandInterface</span><span class="o">&gt;</span><span class="w"> </span><span class="n">command_interfaces</span><span class="p">;</span>
+
+<span class="w">  </span><span class="kt">int</span><span class="w"> </span><span class="n">ind</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">joint_name</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">joint_interfaces</span><span class="p">[</span><span class="s">&quot;position&quot;</span><span class="p">])</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="n">command_interfaces</span><span class="p">.</span><span class="n">emplace_back</span><span class="p">(</span><span class="n">joint_name</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;position&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">joint_position_command_</span><span class="p">[</span><span class="n">ind</span><span class="o">++</span><span class="p">]);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">command_interfaces</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="configuration">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">Configuration</a><a class="headerlink" href="#configuration" title="Link to this heading"></a></h3>
+<p>The <cite>on_configure</cite> method, if USE_SIM = true, configures the hardware by connecting to the device using the provided configuration parameters.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="w"> </span><span class="nf">RobotSystem::on_configure</span><span class="p">(</span>
+<span class="w">   </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp_lifecycle</span><span class="o">::</span><span class="n">State</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="cm">/*previous_state*/</span><span class="p">)</span>
 <span class="w">   </span><span class="p">{</span>
-<span class="w">         </span><span class="n">arduino_</span><span class="p">.</span><span class="n">open</span><span class="p">();</span>
+<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">use_sim</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="p">){</span>
+
+<span class="w">      </span><span class="n">RCLCPP_INFO</span><span class="p">(</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">get_logger</span><span class="p">(</span><span class="s">&quot;RobotSystem&quot;</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;Configuring ...please wait...&quot;</span><span class="p">);</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">comms_</span><span class="p">.</span><span class="n">connected</span><span class="p">())</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">         </span><span class="n">comms_</span><span class="p">.</span><span class="n">disconnect</span><span class="p">();</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">      </span><span class="n">comms_</span><span class="p">.</span><span class="n">connect</span><span class="p">(</span><span class="n">cfg_</span><span class="p">.</span><span class="n">device</span><span class="p">,</span><span class="w"> </span><span class="n">cfg_</span><span class="p">.</span><span class="n">baud_rate</span><span class="p">,</span><span class="w"> </span><span class="n">cfg_</span><span class="p">.</span><span class="n">timeout_ms</span><span class="p">);</span>
+<span class="w">      </span><span class="n">RCLCPP_INFO</span><span class="p">(</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">get_logger</span><span class="p">(</span><span class="s">&quot;RobotSystem&quot;</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;Successfully configured!&quot;</span><span class="p">);</span>
+
+<span class="w">   </span><span class="p">}</span>
+<span class="w">   </span><span class="k">else</span><span class="p">{</span>
+<span class="w">      </span><span class="n">RCLCPP_INFO</span><span class="p">(</span><span class="n">rclcpp</span><span class="o">::</span><span class="n">get_logger</span><span class="p">(</span><span class="s">&quot;RobotSystem&quot;</span><span class="p">),</span><span class="w"> </span><span class="s">&quot;Robotic System started as Simulation.......!!&quot;</span><span class="p">);</span>
+<span class="w">   </span><span class="p">}</span>
+
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">CallbackReturn</span><span class="o">::</span><span class="n">SUCCESS</span><span class="p">;</span>
+<span class="w">   </span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="reading-from-hardware">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">Reading from Hardware</a><a class="headerlink" href="#reading-from-hardware" title="Link to this heading"></a></h2>
+<p>The <cite>read</cite> method reads sensor values from the hardware and updates the internal state.
+* if USE_SIM = false, then the <cite>joint_position_</cite> (which will be accessed by ros2_control as Feedback from Hardware(sensors)) will return the same value as the value send by ros2_control through <cite>joint_position_command_</cite></p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">RobotSystem::read</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="cm">/*time*/</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Duration</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">period</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">use_sim</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">true</span><span class="p">)</span>
+<span class="w">   </span><span class="p">{</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">comms_</span><span class="p">.</span><span class="n">connected</span><span class="p">())</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">         </span><span class="k">return</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="o">::</span><span class="n">ERROR</span><span class="p">;</span>
+<span class="w">      </span><span class="p">}</span>
+
+<span class="w">      </span><span class="n">comms_</span><span class="p">.</span><span class="n">read_servo_values</span><span class="p">(</span><span class="n">joint_position_</span><span class="p">,</span><span class="w"> </span><span class="n">joint_position_command_</span><span class="p">);</span>
+<span class="w">   </span><span class="p">}</span>
+<span class="w">   </span><span class="k">else</span><span class="p">{</span>
+<span class="w">      </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0ul</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">joint_position_command_</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">         </span><span class="n">joint_position_</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">joint_position_command_</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">   </span><span class="p">}</span>
+
+<span class="w">   </span><span class="c1">// RCLCPP_INFO(rclcpp::get_logger(&quot;RobotSystem&quot;), &quot;joint_position_command_: %f, joint_position_: %f&quot;,joint_position_[2]*180/3.14159265359, joint_position_command_[2]*180/3.14159265359);</span>
+
+<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="o">::</span><span class="n">OK</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The function <cite>comms_.read_servo_values(joint_position_, joint_position_command_);</cite> will be explained in the next topic.</p></li>
+</ul>
+</section>
+<section id="writing-to-hardware">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">Writing to Hardware</a><a class="headerlink" href="#writing-to-hardware" title="Link to this heading"></a></h2>
+<p>The <cite>write</cite> method sends command values to the hardware.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="w"> </span><span class="nf">RobotSystem::write</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Time</span><span class="w"> </span><span class="o">&amp;</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">rclcpp</span><span class="o">::</span><span class="n">Duration</span><span class="w"> </span><span class="o">&amp;</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">comms_</span><span class="p">.</span><span class="n">connected</span><span class="p">())</span>
+<span class="w">  </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">return_type</span><span class="o">::</span><span class="n">ERROR</span><span class="p">;</span>
+<span class="w">  </span><span class="p">}</span>
+
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="n">return_type</span><span class="o">::</span><span class="n">OK</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>But in our scenario, we are performing the writing in the <cite>arduino_comms.hpp</cite> file in the include folder.</p></li>
+</ul>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">read_servo_values</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="n">joint_position_</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">joint_position_command_</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">   </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">temp_data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;{</span><span class="se">\&quot;</span><span class="s">servo1</span><span class="se">\&quot;</span><span class="s">:&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">round</span><span class="p">(</span><span class="n">joint_position_command_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="mi">180</span><span class="o">/</span><span class="mf">3.14159265359</span><span class="p">)</span><span class="o">+</span><span class="mi">90</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                           </span><span class="s">&quot;,</span><span class="se">\&quot;</span><span class="s">servo2</span><span class="se">\&quot;</span><span class="s">:&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">round</span><span class="p">(</span><span class="n">joint_position_command_</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="mi">180</span><span class="o">/</span><span class="mf">3.14159265359</span><span class="p">)</span><span class="o">+</span><span class="mi">90</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">                           </span><span class="s">&quot;,</span><span class="se">\&quot;</span><span class="s">servo3</span><span class="se">\&quot;</span><span class="s">:&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">round</span><span class="p">(</span><span class="n">joint_position_command_</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="mi">180</span><span class="o">/</span><span class="mf">3.14159265359</span><span class="p">)</span><span class="o">+</span><span class="mi">90</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;}&quot;</span><span class="p">;</span>
+
+<span class="w">   </span><span class="k">if</span><span class="p">(</span><span class="n">temp_data</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">data</span><span class="p">){</span>
+
+<span class="w">      </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;{</span><span class="se">\&quot;</span><span class="s">servo1</span><span class="se">\&quot;</span><span class="s">:&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">round</span><span class="p">(</span><span class="n">joint_position_command_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="mi">180</span><span class="o">/</span><span class="mf">3.14159265359</span><span class="p">)</span><span class="o">+</span><span class="mi">90</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">            </span><span class="s">&quot;,</span><span class="se">\&quot;</span><span class="s">servo2</span><span class="se">\&quot;</span><span class="s">:&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">round</span><span class="p">(</span><span class="n">joint_position_command_</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="mi">180</span><span class="o">/</span><span class="mf">3.14159265359</span><span class="p">)</span><span class="o">+</span><span class="mi">90</span><span class="p">)</span><span class="w"> </span><span class="o">+</span>
+<span class="w">            </span><span class="s">&quot;,</span><span class="se">\&quot;</span><span class="s">servo3</span><span class="se">\&quot;</span><span class="s">:&quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">to_string</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">round</span><span class="p">(</span><span class="n">joint_position_command_</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">*</span><span class="mi">180</span><span class="o">/</span><span class="mf">3.14159265359</span><span class="p">)</span><span class="o">+</span><span class="mi">90</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;}&quot;</span><span class="p">;</span>
+
+
+<span class="w">      </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">send_msg</span><span class="p">(</span><span class="n">data</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot;</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">);</span>
+
+<span class="w">      </span><span class="c1">// RCLCPP_INFO(rclcpp::get_logger(&quot;RobotSystem_2w&quot;), &quot;%s&quot;, response.c_str());</span>
+
+<span class="w">      </span><span class="n">joint_position_</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">getValueFromJson</span><span class="p">(</span><span class="n">response</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;servo1&quot;</span><span class="p">)</span><span class="mi">-88</span><span class="p">)</span><span class="o">*</span><span class="w"> </span><span class="mf">3.14159265359</span><span class="o">/</span><span class="mi">180</span><span class="p">;</span>
+<span class="w">      </span><span class="n">joint_position_</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">getValueFromJson</span><span class="p">(</span><span class="n">response</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;servo2&quot;</span><span class="p">)</span><span class="mi">-89</span><span class="p">)</span><span class="o">*</span><span class="w"> </span><span class="mf">3.14159265359</span><span class="o">/</span><span class="mi">180</span><span class="p">;</span>
+<span class="w">      </span><span class="n">joint_position_</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">getValueFromJson</span><span class="p">(</span><span class="n">response</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;servo3&quot;</span><span class="p">)</span><span class="mi">-89</span><span class="p">)</span><span class="o">*</span><span class="w"> </span><span class="mf">3.14159265359</span><span class="o">/</span><span class="mi">180</span><span class="p">;</span>
 <span class="w">   </span><span class="p">}</span>
 <span class="p">}</span>
-
-<span class="kt">void</span><span class="w"> </span><span class="n">ArduinoCommunication</span><span class="o">::</span><span class="n">sendCommand</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="o">&amp;</span><span class="n">command</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">   </span><span class="n">arduino_</span><span class="p">.</span><span class="n">write</span><span class="p">(</span><span class="n">command</span><span class="p">);</span>
-<span class="p">}</span>
-
-<span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">ArduinoCommunication</span><span class="o">::</span><span class="n">receiveResponse</span><span class="p">()</span>
-<span class="p">{</span>
-<span class="w">   </span><span class="k">return</span><span class="w"> </span><span class="n">arduino_</span><span class="p">.</span><span class="n">readline</span><span class="p">();</span>
-<span class="p">}</span>
 </pre></div>
 </div>
-</div></blockquote>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>We are performing both, reading the Feedback from sensors and writing Motor position values, in the function <cite>read_servo_values()</cite>.</p>
+</div>
 </section>
+<section id="plugin-registration">
+<h2><a class="toc-backref" href="#id10" role="doc-backlink">Plugin Registration</a><a class="headerlink" href="#plugin-registration" title="Link to this heading"></a></h2>
+<p>The <cite>RobotSystem</cite> class is registered as a plugin.</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;pluginlib/class_list_macros.hpp&quot;</span>
+
+<span class="n">PLUGINLIB_EXPORT_CLASS</span><span class="p">(</span>
+<span class="w">  </span><span class="n">robotic_arm</span><span class="o">::</span><span class="n">RobotSystem</span><span class="p">,</span><span class="w"> </span><span class="n">hardware_interface</span><span class="o">::</span><span class="n">SystemInterface</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="changes-on-cmakelists-txt">
+<h2><a class="toc-backref" href="#id11" role="doc-backlink">Changes on CMakeLists.txt</a><a class="headerlink" href="#changes-on-cmakelists-txt" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>To make the Hardware Plugin to work and be visible the following changes are required.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Detailed Explanation of the changes made will be added later in this page. Stay Tuned…..!!</p>
+</div>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="c"># find dependencies</span>
+<span class="nb">set</span><span class="p">(</span><span class="s">HW_IF_INCLUDE_DEPENDS</span>
+<span class="s">pluginlib</span>
+<span class="s">rcpputils</span>
+<span class="s">hardware_interface</span>
+<span class="p">)</span>
+
+<span class="nb">foreach</span><span class="p">(</span><span class="s">Dependency</span><span class="w"> </span><span class="s">IN</span><span class="w"> </span><span class="s">ITEMS</span><span class="w"> </span><span class="o">${</span><span class="nv">HW_IF_INCLUDE_DEPENDS</span><span class="o">}</span><span class="p">)</span>
+<span class="nb">find_package</span><span class="p">(</span><span class="o">${</span><span class="nv">Dependency</span><span class="o">}</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">add_library</span><span class="p">(</span>
+<span class="s">robotic_arm</span>
+<span class="s">SHARED</span>
+<span class="s">hardware/r6bot_hardware.cpp</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">target_compile_features</span><span class="p">(</span><span class="s">robotic_arm</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">cxx_std_17</span><span class="p">)</span>
+<span class="nb">target_include_directories</span><span class="p">(</span><span class="s">robotic_arm</span><span class="w"> </span><span class="s">PUBLIC</span>
+<span class="o">$&lt;</span><span class="nv">BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/hardware/include</span><span class="o">&gt;</span>
+<span class="o">$&lt;</span><span class="nv">INSTALL_INTERFACE:include/robotic_arm</span><span class="o">&gt;</span>
+<span class="p">)</span>
+
+<span class="nb">ament_target_dependencies</span><span class="p">(</span>
+<span class="s">robotic_arm</span><span class="w"> </span><span class="s">PUBLIC</span>
+<span class="o">${</span><span class="nv">HW_IF_INCLUDE_DEPENDS</span><span class="o">}</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>A Library that is required to communicate through the Arduino serial.</p></li>
+</ul>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">robotic_arm</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">serial</span><span class="p">)</span><span class="w">    </span><span class="c">#####</span>
+</pre></div>
+</div>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">pluginlib_export_plugin_description_file</span><span class="p">(</span><span class="s">hardware_interface</span><span class="w"> </span><span class="s">robotic_arm.xml</span><span class="p">)</span>
+
+<span class="nb">install</span><span class="p">(</span>
+<span class="s">DIRECTORY</span><span class="w"> </span><span class="s">hardware/include/</span>
+<span class="s">DESTINATION</span><span class="w"> </span><span class="s">include/robotic_arm</span>
+<span class="p">)</span>
+
+<span class="nb">install</span><span class="p">(</span><span class="s">TARGETS</span><span class="w"> </span><span class="s">robotic_arm</span>
+<span class="s">EXPORT</span><span class="w"> </span><span class="s">export_robotic_arm</span>
+<span class="s">ARCHIVE</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib</span>
+<span class="s">LIBRARY</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">lib</span>
+<span class="s">RUNTIME</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">bin</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">ament_export_targets</span><span class="p">(</span><span class="s">export_robotic_arm</span><span class="w"> </span><span class="s">HAS_LIBRARY_TARGET</span><span class="p">)</span>
+<span class="nb">ament_export_dependencies</span><span class="p">(</span><span class="o">${</span><span class="nv">HW_IF_INCLUDE_DEPENDS</span><span class="o">}</span><span class="p">)</span>
+</pre></div>
+</div>
 </section>
 <section id="connecting-to-the-physical-robot">
-<h2><a class="toc-backref" href="#id5" role="doc-backlink">Connecting to the Physical Robot</a><a class="headerlink" href="#connecting-to-the-physical-robot" title="Link to this heading"></a></h2>
+<h2><a class="toc-backref" href="#id12" role="doc-backlink">Connecting to the Physical Robot</a><a class="headerlink" href="#connecting-to-the-physical-robot" title="Link to this heading"></a></h2>
 <ol class="arabic simple">
+<li><p>Build and source the workspace.</p></li>
 <li><p>Connect the physical robotic arm to your computer using the appropriate hardware interfaces (e.g., USB, Ethernet).</p></li>
-<li><dl class="simple">
-<dt>Launch the hardware interface node to start communicating with the robot:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">`bash</span>
-<span class="pre">ros2</span> <span class="pre">run</span> <span class="pre">your_package</span> <span class="pre">your_hardware_interface_node</span>
-<span class="pre">`</span></code></p>
-</dd>
-</dl>
-</li>
+<li><p>Launch the robot.launch.py for performing the Tajectory planning with new <cite>Hardware interface plugin</cite>:</p></li>
 </ol>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">USE_SIM</span><span class="o">=</span><span class="nb">false</span>
+
+ros2<span class="w"> </span>launch<span class="w"> </span>robotic_arm<span class="w"> </span>robot.launch.py
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><cite>export USE_SIM=false</cite> will set the mode of execution of the hardware interface plugin to use Real Hardware.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you don’t have necessary Hardware, then you can set the <cite>USE_SIM=true</cite> in the export area. By doing that, the Execution of hardware interface plugin will be using Fake Hardware (Simulation).</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">USE_SIM</span><span class="o">=</span><span class="nb">false</span>
+
+ros2<span class="w"> </span>launch<span class="w"> </span>robotic_arm<span class="w"> </span>robot.launch.py
+</pre></div>
+</div>
 </section>
 </section>
 

@@ -58,7 +58,8 @@ Planning and Executing Trajectory Motions in RViz2
 --------------------------------------------------
 
 1. Launch the MoveIt demo:
-.. code-block::bash
+
+.. code-block:: bash
 
     ros2 launch your_moveit_package demo.launch.py
 
