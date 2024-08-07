@@ -344,6 +344,6 @@ Connecting to the Physical Robot
 
 .. code-block:: bash
    
-   export USE_SIM=false
+   export USE_SIM=true
 
    ros2 launch robotic_arm robot.launch.py
