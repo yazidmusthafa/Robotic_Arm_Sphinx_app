@@ -87,7 +87,6 @@
 <li class="toctree-l3"><a class="reference internal" href="#publishing-robot-state">Publishing Robot State</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#using-ros2-control-with-fakesystem">Using ros2_control with FakeSystem</a></li>
 <li class="toctree-l3"><a class="reference internal" href="#loading-controllers">Loading Controllers</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#changes-in-cmakelists-txt">Changes in CMakeLists.txt</a></li>
 </ul>
 </li>
 </ul>
@@ -165,7 +164,6 @@
 <li><p><a class="reference internal" href="#publishing-robot-state" id="id8">Publishing Robot State</a></p></li>
 <li><p><a class="reference internal" href="#using-ros2-control-with-fakesystem" id="id9">Using ros2_control with FakeSystem</a></p></li>
 <li><p><a class="reference internal" href="#loading-controllers" id="id10">Loading Controllers</a></p></li>
-<li><p><a class="reference internal" href="#changes-in-cmakelists-txt" id="id11">Changes in CMakeLists.txt</a></p></li>
 </ul>
 </li>
 </ul>
@@ -323,19 +321,6 @@ colcon<span class="w"> </span>build
             <span class="n">output</span><span class="o">=</span><span class="s1">&#39;screen&#39;</span>
          <span class="p">)</span>
    <span class="p">)</span>
-</pre></div>
-</div>
-</section>
-<section id="changes-in-cmakelists-txt">
-<h3><a class="toc-backref" href="#id11" role="doc-backlink">Changes in CMakeLists.txt</a><a class="headerlink" href="#changes-in-cmakelists-txt" title="Link to this heading"></a></h3>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>The changes suggested below is only necessary if your original files of URDF and meshes is present is this package.</p>
-</div>
-<div class="highlight-cmake notranslate"><div class="highlight"><pre><span></span><span class="nb">install</span><span class="p">(</span>
-<span class="s">DIRECTORY</span><span class="w"> </span><span class="s">launch</span><span class="w"> </span><span class="s">urdf</span><span class="w"> </span><span class="s">meshes</span>
-<span class="s">DESTINATION</span><span class="w"> </span><span class="s">share/</span><span class="o">${</span><span class="nv">PROJECT_NAME</span><span class="o">}</span>
-<span class="p">)</span>
 </pre></div>
 </div>
 <p>Combining all these components into a single launch file will allow you to simulate the robotic arm in a comprehensive manner.</p>

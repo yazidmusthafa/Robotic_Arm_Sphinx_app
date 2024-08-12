@@ -140,7 +140,7 @@ The `on_configure` method, if USE_SIM = true, configures the hardware by connect
    hardware_interface::CallbackReturn RobotSystem::on_configure(
       const rclcpp_lifecycle::State & /*previous_state*/)
       {
-      if (use_sim == true){ 
+      if (use_sim == false){ 
 
          RCLCPP_INFO(rclcpp::get_logger("RobotSystem"), "Configuring ...please wait...");
          if (comms_.connected())
@@ -168,7 +168,7 @@ The `read` method reads sensor values from the hardware and updates the internal
 
    hardware_interface::return_type RobotSystem::read(const rclcpp::Time & /*time*/, const rclcpp::Duration & period)
    {
-      if (use_sim == true)
+      if (use_sim == false)
       { 
          if (!comms_.connected())
          {
